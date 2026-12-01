@@ -1,0 +1,173 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> START | Rewida Ali </title> <meta name="author" content="Rewida Ali"> <meta name="description" content="장기 변형 물체 매니퓰레이션을 위한 하위 과제 인식 로봇 트랜스포머"> <meta name="keywords" content="robotics, robot learning, manipulation, physical AI, imitation learning, reinforcement learning, Osaka"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 960px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://rewidaali.github.io/ko/projects/start/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/ko/"> Rewida Ali </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/ko/">소개 </a> </li> <li class="nav-item "> <a class="nav-link" href="/ko/publications/">논문 </a> </li> <li class="nav-item active"> <a class="nav-link" href="/ko/projects/">프로젝트 <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/ko/repositories/">저장소 </a> </li> <li class="nav-item "> <a class="nav-link" href="/ko/cv/">이력서 </a> </li> <li class="nav-item dropdown lang-switcher"> <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false" title="언어"> <i class="fa-solid fa-globe" aria-hidden="true"></i> <span class="lang-current">한국어</span> </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="langDropdown"> <a class="dropdown-item " href="/projects/start/" lang="en" hreflang="en">English</a> <a class="dropdown-item " href="/ja/projects/start/" lang="ja" hreflang="ja">日本語</a> <a class="dropdown-item " href="/zh/projects/start/" lang="zh" hreflang="zh">中文</a> <a class="dropdown-item active" href="/ko/projects/start/" lang="ko" hreflang="ko">한국어</a> <a class="dropdown-item " href="/ar/projects/start/" lang="ar" hreflang="ar">العربية</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">START</h1> <p class="post-description">장기 변형 물체 매니퓰레이션을 위한 하위 과제 인식 로봇 트랜스포머</p> </header> <article> <p><strong>실제 UR3e에서 자율 선물 포장을 수행하는 계층형 로봇 학습.</strong></p> <p>상자를 종이로 포장하는 작업은 단계가 길고, 접촉이 많으며, 변형 가능한 소재를 다룹니다. START는 이 문제를 세 개의 계층으로 나눕니다.</p> <ol> <li> <strong>LLM 과제 계획</strong> (GPT-4o)이 단계 순서를 생성합니다.</li> <li> <strong>단계 조건부 모방 학습</strong> (ACT 트랜스포머)이 시각 정보로 각 단계를 실행합니다.</li> <li> <strong>잔차 강화학습</strong> (SAC)이 힘/토크 피드백으로 접촉력을 온라인 보정합니다.</li> </ol> <p><strong>실제 로봇 실험 결과</strong></p> <table> <thead> <tr> <th>지표</th> <th>결과</th> </tr> </thead> <tbody> <tr> <td>전체 성공률</td> <td>150회 시행 중 <strong>97.3%</strong> </td> </tr> <tr> <td>일반화 (소재 3종, 형태 2종, 크기 3종)</td> <td>90회 시행 중 <strong>85.6%</strong> </td> </tr> <tr> <td>언어 조건부 ACT 기준선</td> <td>20회 시행 중 85%</td> </tr> </tbody> </table> <p><strong>기술 스택:</strong> Python, PyTorch, ACT, SAC, GPT-4o, 힘/토크 제어, ROS, UR3e</p> <p><a href="https://startwrap.github.io/" rel="external nofollow noopener" target="_blank">프로젝트 페이지</a></p> <p>관련 논문: <a class="citation" href="#ali2026wraptase">(Ali et al., 2026; Ali et al., 2025)</a></p> </article> <h2 class="references-heading">관련 논문</h2> <div class="publications"> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">T-ASE</abbr> <figure> <picture> <img src="/assets/img/publication_preview/start.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="start.png" data-zoomable loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="ali2026wraptase" class="col-sm-8"> <div class="title">Learning-based Robotic Gift Wrapping: A Unified Control Policy with Residual Force Control</div> <div class="author"> <em>Rewida Ali</em>, C. Beltran, W. Wan, and <span class="more-authors" title="click to view 1 more author" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '1 more author' ? 'Kensuke Harada' : '1 more author'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">1 more author</span> </div> <div class="periodical"> <em>IEEE Transactions on Automation Science and Engineering (T-ASE)</em>, 2026 </div> <div class="periodical"> Under review, first revision </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://startwrap.github.io/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> <div class="abstract hidden"> <p>A phase-conditioned transformer policy combined with residual reinforcement learning for force control, enabling autonomous long-horizon robotic gift wrapping on a real UR3e.</p> </div> </div> </div> </li></ol> <h2 class="bibliography">2025</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">SI2025</abbr> </div> <div id="ali2025si" class="col-sm-8"> <div class="title">A Transformer-Based Framework for Robotic Paper Wrapping: Integrating Imitation, LLM Planning, and Reinforcement Learning</div> <div class="author"> <em>Rewida Ali</em>, C. Beltran, W. Wan, and <span class="more-authors" title="click to view 1 more author" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '1 more author' ? 'Kensuke Harada' : '1 more author'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">1 more author</span> </div> <div class="periodical"> <em>In Proceedings of the 26th SICE System Integration Division Conference (SI2025)</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://startwrap.github.io/" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">Website</a> </div> </div> </div> </li></ol> </div> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Rewida Ali. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with the <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-소개",
+    title: "소개",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-논문",
+          title: "논문",
+          description: "동료 심사 논문 및 프리프린트 (최신순). 논문 제목은 영어로 표시됩니다.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-프로젝트",
+          title: "프로젝트",
+          description: "실제 로봇을 활용한 연구 및 엔지니어링 프로젝트.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-저장소",
+          title: "저장소",
+          description: "GitHub에 공개한 오픈소스 코드.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "nav-이력서",
+          title: "이력서",
+          description: "로봇 학습, 매니퓰레이션, 피지컬 AI",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "news-오사카대학에서-석사-과정을-마치고-히로시마에서-열린-si2025에서-start를-발표했습니다",
+          title: '오사카대학에서 석사 과정을 마치고, 히로시마에서 열린 SI2025에서 START를 발표했습니다.',
+          description: "",
+          section: "News",},{id: "news-일본-문부과학성-mext-장학생으로-오사카대학-하라다-연구실에서-박사-과정을-시작했습니다",
+          title: '일본 문부과학성(MEXT) 장학생으로 오사카대학 하라다 연구실에서 박사 과정을 시작했습니다.',
+          description: "",
+          section: "News",},{id: "news-trophy-anr-jst-엣지-ai-중간-합동-워크숍-일본-프랑스-asterix-프로젝트-에서-최우수-포스터상을-받았습니다",
+          title: '<img class="emoji" title=":trophy:" alt=":trophy:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f3c6.png" height="20" width="20"> ANR-JST 엣지 AI 중간 합동 워크숍(일본-프랑스 ASTERIX 프로젝트)에서 최우수 포스터상을 받았습니다.',
+          description: "",
+          section: "News",},{id: "news-로봇-선물-포장-논문이-ieee-t-ase에서-수정-중이며-gap은-ieee-ra-l에서-심사-중입니다",
+          title: '로봇 선물 포장 논문이 IEEE T-ASE에서 수정 중이며, GAP은 IEEE RA-L에서 심사 중입니다....',
+          description: "",
+          section: "News",},{id: "projects-start",
+          title: 'START',
+          description: "장기 변형 물체 매니퓰레이션을 위한 하위 과제 인식 로봇 트랜스포머",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/start/";
+            },},{id: "projects-gap",
+          title: 'GAP',
+          description: "학습된 모든 정책의 제로샷 공간 일반화를 위한 사후 기하학적 래퍼",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/gap/";
+            },},{id: "projects-rstar",
+          title: 'RSTAR',
+          description: "멀티 에이전트 LLM을 활용한 자연어 기반 로봇 작업 셀 설계",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/rstar/";
+            },},{id: "projects-actgraph",
+          title: 'ActGraph',
+          description: "사람의 조작 영상에서 의미론적 장면 그래프와 행동 추출",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/actgraph/";
+            },},{id: "projects-엣지-ai-비전",
+          title: '엣지 AI 비전',
+          description: "임베디드 엣지 AI 카메라에서의 실시간 객체 검출",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/edge-ai/";
+            },},{id: "projects-rcm-수술용-매니퓰레이터",
+          title: 'RCM 수술용 매니퓰레이터',
+          description: "유리체망막 수술을 위한 원격 운동 중심(RCM) 매니퓰레이터 (학사 논문)",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/rcm/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%72%65%77%69%64%61%6D%75%68%61%6D%6D%61%64%32@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/Rewidaali", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/rewida-ali-9402b7168", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=fHlgbzwAAAAJ", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
