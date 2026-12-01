@@ -1,10 +1,12 @@
 ---
 layout: page
+permalink: /projects/edge-ai/
 title: Edge AI Vision
 description: Real-time object detection on an embedded edge AI camera
 img: assets/img/projects/edge.jpg
 importance: 5
 category: engineering
+lang: en
 ---
 
 **Perception that runs on the robot, not in the cloud.**

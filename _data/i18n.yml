@@ -1,0 +1,173 @@
+# Interface text for each language (site.data.i18n[site.active_lang]).
+# Page content lives in the page files themselves: _pages/<lang>/, _projects/<lang>/, _news/<lang>/.
+
+en:
+  references: References
+  language: Language
+  news: news
+  selected_publications: selected publications
+  contact_note: Email is the best way to reach me.
+  no_news: No news so far...
+  date_format: "%b %-d, %Y"
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  date_order: mdy
+  categories:
+    research: research
+    engineering: engineering
+  cv:
+    Contact Information: Contact Information
+    Name: Name
+    Professional Title: Professional Title
+    Email: Email
+    Phone: Phone
+    Location: Location
+    Website: Website
+    Professional Summary: Professional Summary
+    Experience: Experience
+    Education: Education
+    Awards: Awards
+    Publications: Publications
+    Skills: Skills
+    Languages: Languages
+    Interests: Interests
+    Certificates: Certificates
+    Projects: Projects
+    References: References
+    Present: Present
+    note: ""
+
+ja:
+  references: 関連論文
+  language: 言語
+  news: お知らせ
+  selected_publications: 主な業績
+  contact_note: ご連絡はメールでお願いいたします。
+  no_news: お知らせはまだありません。
+  date_order: ymd_cjk
+  date_suffix: [年, 月, 日]
+  categories:
+    research: 研究
+    engineering: エンジニアリング
+  cv:
+    Contact Information: 連絡先
+    Name: 氏名
+    Professional Title: 肩書
+    Email: メール
+    Phone: 電話
+    Location: 所在地
+    Website: ウェブサイト
+    Professional Summary: 概要
+    Experience: 職歴・研究歴
+    Education: 学歴
+    Awards: 受賞歴
+    Publications: 業績
+    Skills: スキル
+    Languages: 言語
+    Interests: 関心分野
+    Certificates: 資格
+    Projects: プロジェクト
+    References: 推薦者
+    Present: 現在
+    note: 以下の各項目は英語で記載しています。
+
+zh:
+  references: 相关论文
+  language: 语言
+  news: 动态
+  selected_publications: 代表性论文
+  contact_note: 欢迎通过电子邮件与我联系。
+  no_news: 暂无动态。
+  date_order: ymd_cjk
+  date_suffix: [年, 月, 日]
+  categories:
+    research: 研究
+    engineering: 工程
+  cv:
+    Contact Information: 联系方式
+    Name: 姓名
+    Professional Title: 职位
+    Email: 电子邮件
+    Phone: 电话
+    Location: 所在地
+    Website: 个人网站
+    Professional Summary: 个人简介
+    Experience: 工作与研究经历
+    Education: 教育背景
+    Awards: 获奖
+    Publications: 论文
+    Skills: 技能
+    Languages: 语言
+    Interests: 研究兴趣
+    Certificates: 证书
+    Projects: 项目
+    References: 推荐人
+    Present: 至今
+    note: 以下各项内容以英文列出。
+
+ko:
+  references: 관련 논문
+  language: 언어
+  news: 소식
+  selected_publications: 주요 논문
+  contact_note: 연락은 이메일로 주시기 바랍니다.
+  no_news: 아직 소식이 없습니다.
+  date_order: ymd_cjk
+  date_suffix: ["년 ", "월 ", "일"]
+  categories:
+    research: 연구
+    engineering: 엔지니어링
+  cv:
+    Contact Information: 연락처
+    Name: 이름
+    Professional Title: 직함
+    Email: 이메일
+    Phone: 전화
+    Location: 위치
+    Website: 웹사이트
+    Professional Summary: 요약
+    Experience: 경력
+    Education: 학력
+    Awards: 수상
+    Publications: 논문
+    Skills: 기술
+    Languages: 언어
+    Interests: 관심 분야
+    Certificates: 자격증
+    Projects: 프로젝트
+    References: 추천인
+    Present: 현재
+    note: 아래 항목은 영어로 작성되어 있습니다.
+
+ar:
+  references: الأوراق ذات الصلة
+  language: اللغة
+  news: الأخبار
+  selected_publications: أبرز المنشورات
+  contact_note: البريد الإلكتروني هو أفضل وسيلة للتواصل معي.
+  no_news: لا توجد أخبار حتى الآن.
+  months: [يناير, فبراير, مارس, أبريل, مايو, يونيو, يوليو, أغسطس, سبتمبر, أكتوبر, نوفمبر, ديسمبر]
+  date_order: dmy
+  categories:
+    research: البحث العلمي
+    engineering: الهندسة
+  cv:
+    Contact Information: معلومات الاتصال
+    Name: الاسم
+    Professional Title: المسمى المهني
+    Email: البريد الإلكتروني
+    Phone: الهاتف
+    Location: الموقع
+    Website: الموقع الإلكتروني
+    Professional Summary: نبذة مهنية
+    Experience: الخبرات
+    Education: التعليم
+    Awards: الجوائز
+    Publications: المنشورات
+    Skills: المهارات
+    Languages: اللغات
+    Interests: الاهتمامات
+    Certificates: الشهادات
+    Projects: المشاريع
+    References: المراجع
+    Present: حتى الآن
+    note: التفاصيل أدناه باللغة الإنجليزية.

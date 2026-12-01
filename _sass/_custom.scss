@@ -1,0 +1,381 @@
+/*******************************************************************************
+ * Rewida Ali: clean academic design layer on top of al-folio.
+ * Colours, type and spacing only; layout and behaviour stay with the theme.
+ ******************************************************************************/
+
+/* ---------- Tokens ---------- */
+:root {
+  --rw-accent: #1f4e8c;          /* deep academic blue */
+  --rw-accent-soft: rgba(31, 78, 140, 0.08);
+  --rw-muted: #5b6573;
+  --rw-border: #e3e7ee;
+  --rw-surface: #f7f9fc;
+  --rw-radius: 12px;
+  --rw-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --rw-shadow-hover: 0 10px 24px rgba(16, 24, 40, 0.10);
+
+  --global-theme-color: var(--rw-accent);
+  --global-hover-color: var(--rw-accent);
+  --global-text-color: #1d2430;
+  --global-text-color-light: var(--rw-muted);
+  --global-divider-color: var(--rw-border);
+  --global-footer-bg-color: #ffffff;
+  --global-footer-text-color: var(--rw-muted);
+  --global-footer-link-color: var(--rw-accent);
+
+  --rw-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rw-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+html[data-theme="dark"] {
+  --rw-accent: #8db4ff;
+  --rw-accent-soft: rgba(141, 180, 255, 0.12);
+  --rw-muted: #a3acb9;
+  --rw-border: #2d333d;
+  --rw-surface: #20242b;
+  --rw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --rw-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
+
+  --global-bg-color: #16191e;
+  --global-card-bg-color: #1b1f25;
+  --global-text-color: #e6e9ee;
+  --global-footer-bg-color: #16191e;
+}
+
+/* ---------- Typography (per-language font stacks) ---------- */
+body {
+  font-family: var(--rw-font-sans);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--global-text-color);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html:lang(ja) body { font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.9; }
+html:lang(zh) body { font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.9; }
+html:lang(ko) body { font-family: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.85; }
+html:lang(ar) body { font-family: "IBM Plex Sans Arabic", "Inter", "Segoe UI", Tahoma, sans-serif; line-height: 1.95; }
+
+h1, h2, h3, h4, .post-title, .page-title {
+  color: var(--global-text-color);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--rw-accent);
+  text-decoration: none;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+article a:hover,
+.post a:hover {
+  color: var(--rw-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+strong, b { font-weight: 600; }
+
+::selection { background: var(--rw-accent-soft); }
+
+/* ---------- Navbar ---------- */
+#navbar.navbar {
+  background-color: color-mix(in srgb, var(--global-bg-color) 88%, transparent) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--rw-border);
+  box-shadow: none;
+}
+#navbar .navbar-brand.title {
+  font-family: var(--rw-font-serif);
+  font-weight: 600 !important;
+  letter-spacing: 0;
+}
+#navbar .nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--global-text-color);
+  position: relative;
+}
+#navbar .nav-item.active > .nav-link,
+#navbar .nav-link:hover {
+  color: var(--rw-accent) !important;
+}
+#navbar .nav-item.active > .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rw-accent);
+}
+#navbar .dropdown-menu {
+  border: 1px solid var(--rw-border);
+  border-radius: 10px;
+  box-shadow: var(--rw-shadow-hover);
+  padding: 0.35rem;
+  min-width: 9rem;
+}
+#navbar .dropdown-item {
+  border-radius: 6px;
+  font-size: 0.93rem;
+  padding: 0.4rem 0.75rem;
+}
+#navbar .dropdown-item.active,
+#navbar .dropdown-item:hover {
+  background: var(--rw-accent-soft);
+  color: var(--rw-accent);
+}
+.lang-switcher .fa-globe { margin-inline-end: 0.3rem; opacity: 0.8; }
+.lang-switcher .dropdown-item[lang="ar"] { font-family: "IBM Plex Sans Arabic", sans-serif; }
+
+/* ---------- About / hero ---------- */
+.about-page .post-header {
+  margin-top: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rw-border);
+}
+.about-page .post-title {
+  font-family: var(--rw-font-serif);
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+}
+.about-page .post-title .font-weight-bold { font-weight: 600 !important; }
+.about-page .desc {
+  color: var(--rw-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.about-page .desc a { font-weight: 500; }
+
+.profile img {
+  border-radius: var(--rw-radius) !important;
+  box-shadow: var(--rw-shadow-hover) !important;
+}
+.profile .more-info {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--rw-muted);
+  text-align: center;
+}
+.profile .more-info p { margin: 0.1rem 0; }
+
+.about-page article > .clearfix ul { padding-inline-start: 1.25rem; }
+.about-page article > .clearfix li { margin-bottom: 0.45rem; }
+.about-page article > .clearfix li::marker { color: var(--rw-accent); }
+
+/* Section headings: news, selected publications, project categories */
+.about-page article > h2,
+.projects h2.category {
+  font-family: var(--rw-font-sans);
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rw-muted) !important;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rw-border);
+  text-align: start;
+}
+html:lang(ja) .about-page article > h2, html:lang(zh) .about-page article > h2,
+html:lang(ko) .about-page article > h2, html:lang(ar) .about-page article > h2,
+html:lang(ja) .projects h2.category, html:lang(zh) .projects h2.category,
+html:lang(ko) .projects h2.category, html:lang(ar) .projects h2.category {
+  letter-spacing: 0.04em;
+  font-size: 0.92rem !important;
+}
+.about-page article > h2 a { color: inherit !important; }
+.about-page article > h2 a:hover { color: var(--rw-accent) !important; text-decoration: none; }
+.projects > a { text-decoration: none !important; }
+
+/* ---------- News ---------- */
+.news table { margin-bottom: 0; }
+.news tr { border-bottom: 1px dashed var(--rw-border); }
+.news tr:last-child { border-bottom: none; }
+.news th.news-date {
+  width: 9.5rem;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--rw-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.6rem !important;
+  padding-bottom: 0.6rem !important;
+}
+.news td { padding-top: 0.55rem !important; padding-bottom: 0.55rem !important; }
+@media (max-width: 576px) { .news th.news-date { width: auto; white-space: normal; } }
+
+/* ---------- Publications ---------- */
+.publications ol.bibliography li {
+  padding: 1rem 0;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid var(--rw-border);
+}
+.publications ol.bibliography li:last-child { border-bottom: none; }
+.publications .abbr abbr,
+.publications .abbr .badge {
+  background-color: var(--rw-accent) !important;
+  border-radius: 6px !important;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.publications .title { font-weight: 600; line-height: 1.4; }
+.publications .author { color: var(--global-text-color); }
+.publications .periodical { color: var(--rw-muted); }
+.publications .preview { border-radius: 8px; box-shadow: var(--rw-shadow); }
+.publications .links a.btn,
+.publications .links a {
+  border-radius: 6px !important;
+  border-color: var(--rw-border) !important;
+}
+.publications .links a.btn:hover {
+  background: var(--rw-accent) !important;
+  border-color: var(--rw-accent) !important;
+  color: #fff !important;
+}
+.publications h2.bibliography {
+  color: var(--rw-muted) !important;
+  font-family: var(--rw-font-serif);
+  font-weight: 600;
+}
+
+/* ---------- Project cards ---------- */
+.projects .card {
+  border: 1px solid var(--rw-border) !important;
+  border-radius: var(--rw-radius) !important;
+  overflow: hidden;
+  box-shadow: var(--rw-shadow) !important;
+  background: var(--global-card-bg-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.projects .card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--rw-shadow-hover) !important;
+  border-color: color-mix(in srgb, var(--rw-accent) 35%, var(--rw-border)) !important;
+}
+.projects .card img { border-radius: 0 !important; }
+.projects .card .card-body { padding: 1rem 1.1rem 1.2rem; }
+.projects .card .card-title {
+  font-family: var(--rw-font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--global-text-color);
+}
+.projects .card .card-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--rw-muted);
+}
+.projects a:hover { text-decoration: none !important; }
+
+/* ---------- Generic pages ---------- */
+.post-header .post-title {
+  font-family: var(--rw-font-serif);
+  font-weight: 600;
+}
+.post-header .post-description {
+  color: var(--rw-muted);
+}
+
+/* Markdown tables (project results) */
+article table:not(.table-cv):not(.table-borderless) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0 1.4rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--rw-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+article table:not(.table-cv):not(.table-borderless) th {
+  background: var(--rw-surface);
+  font-weight: 600;
+  text-align: start;
+}
+article table:not(.table-cv):not(.table-borderless) th,
+article table:not(.table-cv):not(.table-borderless) td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--rw-border);
+}
+article table:not(.table-cv):not(.table-borderless) tr:last-child td { border-bottom: none; }
+
+/* ---------- CV ---------- */
+.cv .card,
+article .card.mt-3 {
+  border: 1px solid var(--rw-border) !important;
+  border-radius: var(--rw-radius) !important;
+  box-shadow: var(--rw-shadow) !important;
+}
+.card-title.font-weight-medium {
+  font-family: var(--rw-font-serif);
+  font-weight: 600 !important;
+  color: var(--rw-accent);
+}
+.cv-lang-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--rw-muted);
+}
+
+/* ---------- Social + footer ---------- */
+.social .contact-icons a {
+  color: var(--rw-muted);
+  transition: color 0.15s ease, transform 0.15s ease;
+  display: inline-block;
+}
+.social .contact-icons a:hover {
+  color: var(--rw-accent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.social .contact-note { color: var(--rw-muted); font-size: 0.95rem; }
+
+footer.fixed-bottom,
+footer.sticky-bottom {
+  background-color: var(--global-footer-bg-color) !important;
+  border-top: 1px solid var(--rw-border);
+  color: var(--rw-muted);
+  font-size: 0.8rem;
+}
+footer a { color: var(--rw-accent) !important; }
+
+/* ---------- Right-to-left (Arabic) refinements ---------- */
+html[dir="rtl"] .profile.float-right { float: left !important; margin-left: 0; margin-right: 1.25rem; }
+html[dir="rtl"] .news th.news-date { text-align: right; }
+html[dir="rtl"] .about-page .post-title,
+html[dir="rtl"] .post-header .post-title { font-family: var(--rw-font-serif); }
+html[dir="rtl"] .projects .card:hover { transform: translateY(-4px); }
+
+/* ---------- Fixes after visual review ---------- */
+.profile .more-info,
+.profile .more-info p { font-family: inherit !important; letter-spacing: normal !important; }
+
+.publications .abbr abbr,
+.publications .abbr abbr a { color: #fff !important; }
+
+h2.references-heading {
+  font-family: var(--rw-font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+}
+
+/* English bibliography entries and footer stay left-to-right on Arabic pages */
+html[dir="rtl"] .publications ol.bibliography,
+html[dir="rtl"] footer .container {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] footer .container { text-align: center; }
+
+.card-title.font-weight-medium { font-size: 1.4rem !important; margin-bottom: 0.75rem; }

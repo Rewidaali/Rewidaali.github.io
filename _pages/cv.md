@@ -8,4 +8,6 @@ cv_format: jsonresume # options: rendercv, jsonresume
 description: Robot learning, manipulation and Physical AI.
 toc:
   sidebar: left
+lang: en
 ---
+

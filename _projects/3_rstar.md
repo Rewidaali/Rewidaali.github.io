@@ -1,10 +1,12 @@
 ---
 layout: page
+permalink: /projects/rstar/
 title: RSTAR
 description: Robotic workcell synthesis from natural language with multi-agent LLMs
 img: assets/img/projects/rstar.jpg
 importance: 3
 category: research
+lang: en
 ---
 
 **From a sentence to a working robot cell.**

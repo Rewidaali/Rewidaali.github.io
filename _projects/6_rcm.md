@@ -1,10 +1,12 @@
 ---
 layout: page
+permalink: /projects/rcm/
 title: RCM Surgical Manipulator
 description: Remote-center-of-motion manipulator for vitreoretinal surgery (BSc thesis)
 img: assets/img/projects/rcm.jpg
 importance: 6
 category: engineering
+lang: en
 ---
 
 **Mechatronic design from mechanism to hardware.**

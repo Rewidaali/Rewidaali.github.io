@@ -25,6 +25,7 @@ announcements:
 
 latest_posts:
   enabled: false
+lang: en
 ---
 
 I am a PhD student in robotics at **The University of Osaka**, advised by

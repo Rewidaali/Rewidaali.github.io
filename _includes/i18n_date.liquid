@@ -1,0 +1,14 @@
+{%- comment -%} Formats include.date in the active language. {%- endcomment -%}
+{%- assign t = site.data.i18n[site.active_lang] | default: site.data.i18n.en -%}
+{%- assign y = include.date | date: '%Y' -%}
+{%- assign m = include.date | date: '%-m' | plus: 0 -%}
+{%- assign d = include.date | date: '%-d' -%}
+{%- if t.date_order == 'ymd_cjk' -%}
+  {{- y }}{{ t.date_suffix[0] }}{{ m }}{{ t.date_suffix[1] }}{{ d }}{{ t.date_suffix[2] -}}
+{%- elsif t.date_order == 'dmy' -%}
+  {%- assign mi = m | minus: 1 -%}
+  {{- d }} {{ t.months[mi] }} {{ y -}}
+{%- else -%}
+  {%- assign mi = m | minus: 1 -%}
+  {{- t.months[mi] }} {{ d }}, {{ y -}}
+{%- endif -%}

@@ -1,11 +1,13 @@
 ---
 layout: page
+permalink: /projects/start/
 title: START
 description: Subtask-aware robotic transformer for long-horizon deformable-object manipulation
 img: assets/img/projects/start.jpg
 importance: 1
 category: research
 related_publications: true
+lang: en
 ---
 
 **Hierarchical robot learning for autonomous gift wrapping on a real UR3e.**

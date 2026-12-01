@@ -1,10 +1,12 @@
 ---
 layout: page
+permalink: /projects/gap/
 title: GAP
 description: Post-hoc geometric wrapper for zero-shot spatial generalization of any trained policy
 img: assets/img/projects/gap.jpg
 importance: 2
 category: research
+lang: en
 ---
 
 **Make a trained policy work where it was never trained, without retraining.**

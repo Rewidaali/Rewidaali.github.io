@@ -1,10 +1,12 @@
 ---
 layout: page
+permalink: /projects/actgraph/
 title: ActGraph
 description: Semantic scene graphs and grounded actions from human manipulation videos
 img: assets/img/projects/actgraph.jpg
 importance: 4
 category: research
+lang: en
 ---
 
 **Learning what a human did, so a robot can do it.**
